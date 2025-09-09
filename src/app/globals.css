@@ -1376,7 +1376,7 @@ body {
 /* Mobile-specific styles */
 @media (max-width: 768px) {
   .product-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 }
 

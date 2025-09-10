@@ -11,6 +11,7 @@ export default function ProductListing({ initialProducts = [] }) {
   const [sortBy, setSortBy] = useState('recommended')
   const [showSortOptions, setShowSortOptions] = useState(false)
   const [isFilterOpen, setIsFilterOpen] = useState(false) // Moved from Header.js
+  const [showDesktopFilter, setShowDesktopFilter] = useState(true)
 
   useEffect(() => {
     if (initialProducts.length === 0) {
@@ -152,17 +153,29 @@ export default function ProductListing({ initialProducts = [] }) {
     <>
       <div className="product-control-bar-wrapper">
         <div className="container product-control-bar">
-          <button
-            className="mobile-filter-button" // Reusing class for consistency, will adjust CSS
-            onClick={() => setIsFilterOpen(!isFilterOpen)}
-          >
-            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2" style={{ marginRight: '0.5rem' }}>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-            FILTER
-          </button>
+          <div className="product-control-left">
+            <button
+              className="mobile-filter-button"
+              onClick={() => setIsFilterOpen(!isFilterOpen)}
+            >
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2" style={{ marginRight: '0.5rem' }}>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+              FILTER
+            </button>
+
+            <button
+              className="desktop-filter-toggle"
+              onClick={() => setShowDesktopFilter(prev => !prev)}
+              aria-label={showDesktopFilter ? 'Hide filter panel' : 'Show filter panel'}
+            >
+              <span className="chevron">›</span>
+              {showDesktopFilter ? 'HIDE FILTER' : 'SHOW FILTER'}
+            </button>
+          </div>
+
           <div className="sort-dropdown">
             <button
               className="sort-button"
@@ -207,7 +220,7 @@ export default function ProductListing({ initialProducts = [] }) {
             totalItems={products.length}
             onFilterChange={setFilteredProducts}
             products={products}
-            className="desktop-filter-panel" // Add a class for desktop-specific styling
+            className={`desktop-filter-panel ${showDesktopFilter ? '' : 'hidden-desktop'}`} // desktop show/hide
           />
 
           <div className="product-section">

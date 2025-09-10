@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-export default function FilterPanel({ totalItems, onFilterChange, products }) {
+export default function FilterPanel({ totalItems, onFilterChange, products, className = '' }) {
   const [expandedFilters, setExpandedFilters] = useState({})
   const [customizable, setCustomizable] = useState(false)
   const [filters, setFilters] = useState({
@@ -63,7 +63,7 @@ export default function FilterPanel({ totalItems, onFilterChange, products }) {
   }
 
   return (
-    <div className="filter-panel">
+    <div className={`filter-panel ${className}`}>
       <div className="filter-header">
         <span className="items-count">{totalItems} ITEMS</span>
         <a href="#" className="hide-filter">&lt; HIDE FILTER</a>

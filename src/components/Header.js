@@ -46,13 +46,34 @@ export default function Header() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
               </svg>
               
+              <svg className="user-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+              
               <svg className="cart-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l-1 7a2 2 0 01-2 2H8a2 2 0 01-2-2L5 9z" />
               </svg>
+              <div className="desktop-language-dropdown">
+                <button className="language-selector">
+                  ENG <span className="dropdown-arrow">▼</span>
+                </button>
+                <div className="language-menu">
+                  <button className="language-option">ENG</button>
+                  <button className="language-option">ESP</button>
+                  <button className="language-option">FRA</button>
+                </div>
+              </div>
             </div>
           </div>
           
-          {/* Bottom row: Navigation removed as requested */}
+          {/* Bottom row: Desktop navigation */}
+          <nav className="desktop-nav">
+            <a href="#" className="nav-link">SHOP</a>
+            <a href="#" className="nav-link">SKILLS</a>
+            <a href="#" className="nav-link">STORIES</a>
+            <a href="#" className="nav-link">ABOUT</a>
+            <a href="#" className="nav-link">CONTACT US</a>
+          </nav>
         </div>
       </header>
       

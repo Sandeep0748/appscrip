@@ -936,6 +936,11 @@ body {
   .desktop-language-dropdown {
     display: none !important;
   }
+
+  /* Hide mobile filter button */
+  .mobile-filter-button {
+    display: none !important;
+  }
   
   .language-selector {
     color: #333;
